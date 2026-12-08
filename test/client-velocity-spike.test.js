@@ -34,7 +34,7 @@ test('calculateDepletionVelocity flags RUNOUT RISK when quota is low and reset i
   const velWarning = calculateDepletionVelocity(warningQuota, now);
   assert.ok(velWarning);
   assert.equal(velWarning.level, 'warning');
-  assert.equal(velWarning.label, 'HIGH VELOCITY');
+  assert.equal(velWarning.label, 'HIGH');
   assert.equal(velWarning.badgeClass, 'pp-tag-low');
 
   const safeQuota = {
