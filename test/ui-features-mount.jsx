@@ -297,7 +297,7 @@ test('DetailSheet mounts, handles quota force-refresh, and toggles governor mode
 
   const burnRateBadge = container.querySelector('[data-testid="detail-burn-rate-badge"]');
   assert.ok(burnRateBadge);
-  assert.equal(burnRateBadge.textContent.trim(), 'RUNOUT RISK');
+  assert.equal(burnRateBadge.textContent.trim(), 'RUNOUT');
   assert.equal(burnRateBadge.className, 'pp-tag-depleted');
 
   await act(async () => {

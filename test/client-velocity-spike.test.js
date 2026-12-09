@@ -5,7 +5,7 @@ import {
   aggregateUsageByProvider,
 } from '../lib/client/selectors.js';
 
-test('calculateDepletionVelocity flags RUNOUT RISK when quota is low and reset is distant', () => {
+test('calculateDepletionVelocity flags RUNOUT when quota is low and reset is distant', () => {
   const now = 1774864800000;
   const criticalQuota = {
     windows: [
@@ -19,7 +19,7 @@ test('calculateDepletionVelocity flags RUNOUT RISK when quota is low and reset i
   const velCritical = calculateDepletionVelocity(criticalQuota, now);
   assert.ok(velCritical);
   assert.equal(velCritical.level, 'critical');
-  assert.equal(velCritical.label, 'RUNOUT RISK');
+  assert.equal(velCritical.label, 'RUNOUT');
   assert.equal(velCritical.badgeClass, 'pp-tag-depleted');
 
   const warningQuota = {
